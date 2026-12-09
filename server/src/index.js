@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 import transactionRoutes from "./routes/transactions.js";
 import budgetRoutes from "./routes/budgets.js";
 import circleRoutes from "./routes/circles.js";
+import moneyRecordRoutes from "./routes/moneyRecords.js";
 import authRoutes from "./routes/auth.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -43,6 +44,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/budgets", budgetRoutes);
 app.use("/api/circles", circleRoutes);
+app.use("/api/money-records", moneyRecordRoutes);
 
 // In production, serve the built Vite app from the same origin as the API.
 // This keeps the HttpOnly session cookie first-party and avoids third-party
