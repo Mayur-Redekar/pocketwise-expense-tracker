@@ -13,7 +13,7 @@ services:
         sync: false
       - key: JWT_SECRET
         sync: false
-      - key: EMAIL_USER
+      - key: RESEND_API_KEY
         sync: false
-      - key: EMAIL_APP_PASSWORD
-        sync: false
+      - key: EMAIL_FROM
+        value: "PocketWise <no-reply@buildwithmayur.online>"

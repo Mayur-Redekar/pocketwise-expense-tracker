@@ -13,6 +13,7 @@ import {
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import FriendCircles from "./FriendCircles";
+import MoneyTracker from "./MoneyTracker";
 
 const API = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
 const categories = [
@@ -281,6 +282,7 @@ function Dashboard({ user, onLogout }) {
             <div className="min-w-0"><div className="font-display text-base font-extrabold tracking-tight text-[#173b35] sm:text-lg">pocketwise<span className="text-[#0f9b83]">.</span></div><div className="hidden text-[9px] font-semibold uppercase tracking-[.14em] text-[#8ca29b] sm:block">your money, in focus</div></div>
           </div>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button onClick={() => document.getElementById("money-tracker")?.scrollIntoView({ behavior: "smooth" })} className="hidden items-center gap-2 rounded-xl border border-[#e6eeeb] px-3 py-2.5 text-xs font-bold text-[#607871] hover:bg-[#f4f8f6] sm:flex"><Wallet size={15}/> Money Tracker</button>
             <button onClick={() => document.getElementById("friend-circles")?.scrollIntoView({ behavior: "smooth" })} className="hidden items-center gap-2 rounded-xl border border-[#e6eeeb] px-3 py-2.5 text-xs font-bold text-[#607871] hover:bg-[#f4f8f6] sm:flex"><Users size={15}/> Friend Circles</button>
             {installPrompt && <button onClick={installApp} className="hidden items-center gap-2 rounded-xl bg-[#e2f5ef] px-3 py-2 text-xs font-bold text-[#087b68] sm:flex"><Download size={15}/> Install app</button>}
             <button onClick={exportCsv} title="Export this month as CSV" className="hidden items-center gap-2 rounded-xl border border-[#e6eeeb] px-3 py-2.5 text-xs font-bold text-[#607871] hover:bg-[#f4f8f6] sm:flex"><Download size={15}/><span className="hidden sm:inline">CSV</span></button>
@@ -346,6 +348,8 @@ function Dashboard({ user, onLogout }) {
           </div>
         </section>
 
+        <MoneyTracker api={API} onToast={setToast} />
+
         <FriendCircles api={API} onToast={setToast} />
 
         <section id="activity-section" className="mt-5 scroll-mt-24 rounded-3xl border border-[#e8efec] bg-white p-5 shadow-soft md:p-6">
@@ -358,11 +362,12 @@ function Dashboard({ user, onLogout }) {
       </main>
 
       <nav aria-label="Main navigation" className="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-30 border-t border-[#e5eeea] bg-white/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl md:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-5 items-center gap-1">
+        <div className="mx-auto grid max-w-xl grid-cols-6 items-center gap-1">
           <MobileNav icon={Home} label="Overview" active={tab==="overview"} onClick={()=>{setTab("overview");window.scrollTo({top:0,behavior:"smooth"});}}/>
           <MobileNav icon={Activity} label="Activity" active={tab==="activity"} onClick={()=>{setTab("activity");document.getElementById("activity-section")?.scrollIntoView({behavior:"smooth",block:"start"})}}/>
           <button onClick={()=>{setEditing(null);setModal(true)}} className="-mt-7 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-[#f6f8f7] bg-[#0f766e] text-white shadow-lg shadow-teal-900/20"><Plus size={24}/></button>
           <MobileNav icon={Target} label="Budgets" active={tab==="budgets"} onClick={()=>{setTab("budgets");document.getElementById("budgets-section")?.scrollIntoView({behavior:"smooth"})}}/>
+          <MobileNav icon={Wallet} label="Money" active={tab==="money"} onClick={()=>{setTab("money");document.getElementById("money-tracker")?.scrollIntoView({behavior:"smooth"})}}/>
           <MobileNav icon={Users} label="Circles" active={tab==="circles"} onClick={()=>{setTab("circles");document.getElementById("friend-circles")?.scrollIntoView({behavior:"smooth"})}}/>
         </div>
       </nav>
