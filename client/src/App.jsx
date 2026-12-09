@@ -362,10 +362,10 @@ function Dashboard({ user, onLogout }) {
       </main>
 
       <nav aria-label="Main navigation" className="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-30 border-t border-[#e5eeea] bg-white/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl md:hidden">
-        <div className="mx-auto grid max-w-xl grid-cols-6 items-center gap-1">
+        <div className="mx-auto grid max-w-xl grid-cols-7 items-center gap-1">
           <MobileNav icon={Home} label="Overview" active={tab==="overview"} onClick={()=>{setTab("overview");window.scrollTo({top:0,behavior:"smooth"});}}/>
           <MobileNav icon={Activity} label="Activity" active={tab==="activity"} onClick={()=>{setTab("activity");document.getElementById("activity-section")?.scrollIntoView({behavior:"smooth",block:"start"})}}/>
-          <button onClick={()=>{setEditing(null);setModal(true)}} className="-mt-7 flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-[#f6f8f7] bg-[#0f766e] text-white shadow-lg shadow-teal-900/20"><Plus size={24}/></button>
+          <button onClick={()=>{setEditing(null);setModal(true)}} className="-mt-7 col-span-2 flex h-14 w-14 justify-self-center items-center justify-center rounded-2xl border-4 border-[#f6f8f7] bg-[#0f766e] text-white shadow-lg shadow-teal-900/20"><Plus size={24}/></button>
           <MobileNav icon={Target} label="Budgets" active={tab==="budgets"} onClick={()=>{setTab("budgets");document.getElementById("budgets-section")?.scrollIntoView({behavior:"smooth"})}}/>
           <MobileNav icon={Wallet} label="Money" active={tab==="money"} onClick={()=>{setTab("money");document.getElementById("money-tracker")?.scrollIntoView({behavior:"smooth"})}}/>
           <MobileNav icon={Users} label="Circles" active={tab==="circles"} onClick={()=>{setTab("circles");document.getElementById("friend-circles")?.scrollIntoView({behavior:"smooth"})}}/>
